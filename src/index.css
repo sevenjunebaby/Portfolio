@@ -1,13 +1,13 @@
 :root {
-  color-scheme: light;
-  --ink: #252725;
-  --muted: #696d68;
-  --accent: #65734f;
-  --accent-dark: #3e4c36;
-  --paper: #f5f3ed;
-  --surface: rgba(255, 255, 255, 0.66);
-  --line: rgba(53, 60, 47, 0.12);
-  --shadow: 0 18px 55px rgba(48, 52, 39, 0.08);
+  color-scheme: dark;
+  --ink: #fff0f5;
+  --muted: #d0aebc;
+  --accent: #ff8bb8;
+  --accent-dark: #ffb0cc;
+  --paper: #180d14;
+  --surface: rgba(58, 27, 43, 0.76);
+  --line: rgba(255, 157, 194, 0.2);
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
 }
 
 *,
@@ -39,9 +39,9 @@ body::before {
   content: '';
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 16% 18%, rgba(204, 214, 176, 0.24), transparent 34%),
-    radial-gradient(ellipse at 84% 28%, rgba(227, 204, 177, 0.21), transparent 31%),
-    radial-gradient(ellipse at 58% 82%, rgba(212, 218, 192, 0.19), transparent 36%);
+    radial-gradient(ellipse at 16% 18%, rgba(177, 48, 104, 0.24), transparent 34%),
+    radial-gradient(ellipse at 84% 28%, rgba(119, 38, 82, 0.22), transparent 31%),
+    radial-gradient(ellipse at 58% 82%, rgba(210, 75, 132, 0.15), transparent 36%);
   animation: atmosphere-drift 54s ease-in-out infinite alternate;
 }
 
@@ -56,7 +56,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(101, 115, 79, 0.7);
+  outline: 3px solid rgba(255, 139, 184, 0.8);
   outline-offset: 4px;
 }
 
@@ -67,10 +67,10 @@ header {
   width: min(100% - 40px, 1100px);
   margin: 14px auto 0;
   padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 157, 194, 0.18);
   border-radius: 999px;
-  background: rgba(249, 248, 243, 0.78);
-  box-shadow: 0 8px 30px rgba(50, 52, 43, 0.07);
+  background: rgba(35, 17, 27, 0.88);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -85,7 +85,7 @@ nav {
 nav a {
   padding: 10px 19px;
   border-radius: 999px;
-  color: #53584e;
+  color: #e6c6d3;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -95,7 +95,7 @@ nav a {
 
 nav a:hover {
   color: var(--accent-dark);
-  background: rgba(101, 115, 79, 0.1);
+  background: rgba(255, 139, 184, 0.13);
   transform: translateY(-1px);
 }
 
@@ -121,13 +121,14 @@ section {
 
 .me {
   width: 100%;
-  height: clamp(330px, 39vw, 480px);
+  height: auto;
+  max-height: 520px;
   margin: 0 auto;
-  border: 8px solid rgba(255, 255, 255, 0.65);
-  border-radius: 48% 48% 22px 22px;
-  object-fit: cover;
-  object-position: center 25%;
-  box-shadow: var(--shadow);
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+  box-shadow: none;
 }
 
 .x {
@@ -180,7 +181,7 @@ h6 {
   width: 74px;
   height: 74px;
   border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(48, 52, 39, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .cv:hover {
@@ -197,7 +198,7 @@ h6 {
   max-width: 900px;
   margin: 0 auto 92px;
   padding: clamp(25px, 5vw, 54px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 157, 194, 0.16);
   border-radius: 26px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -286,17 +287,17 @@ h6 {
   width: clamp(150px, 22vw, 220px);
   height: clamp(105px, 13vw, 145px);
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 157, 194, 0.2);
   border-radius: 17px;
-  background: #e8e7df;
-  box-shadow: 0 8px 25px rgba(48, 52, 39, 0.1);
+  background: #351b2a;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28);
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
 .a3 a:hover {
   z-index: 1;
   transform: translateY(-3px);
-  box-shadow: 0 16px 32px rgba(48, 52, 39, 0.16);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
 }
 
 .a3 img {
@@ -323,17 +324,17 @@ h6 {
 
 .project {
   padding: clamp(26px, 5vw, 50px);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 157, 194, 0.18);
   border-radius: 28px;
-  background: rgba(250, 249, 245, 0.6);
+  background: rgba(44, 22, 34, 0.78);
   box-shadow: var(--shadow);
   transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
 .project:hover {
-  border-color: rgba(101, 115, 79, 0.22);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 21px 58px rgba(48, 52, 39, 0.1);
+  border-color: rgba(255, 139, 184, 0.38);
+  background: rgba(58, 27, 43, 0.9);
+  box-shadow: 0 21px 58px rgba(0, 0, 0, 0.34);
 }
 
 .project .a3 {
@@ -349,8 +350,8 @@ h6 {
 .project .a3 a:hover,
 .project .a3 a:focus-visible {
   transform: translateY(-3px);
-  border-color: rgba(101, 115, 79, 0.38);
-  box-shadow: 0 14px 30px rgba(48, 52, 39, 0.15);
+  border-color: rgba(255, 139, 184, 0.5);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
 }
 
 .project .a3 img {
@@ -390,13 +391,13 @@ h6 {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(58, 27, 43, 0.8);
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
 .cnt a:hover {
   transform: translateY(-4px);
-  background: white;
+  background: #51243a;
 }
 
 .cnt-img {
@@ -466,8 +467,9 @@ h6 {
   }
 
   .me {
-    width: min(70%, 290px);
-    height: 310px;
+    width: min(100%, 380px);
+    height: auto;
+    max-height: 480px;
   }
 
   .x { align-items: center; text-align: center; }
