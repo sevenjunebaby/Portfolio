@@ -1,40 +1,79 @@
-import React from "react";
-import { motion } from "framer-motion";
-import MaskText from "../motion/MaskText";
-import Magnetic from "../motion/Magnetic";
-import { EASE_OUT, STAGGER, fadeUp, inView, stagger } from "../motion/tokens";
+import React, { useEffect, useRef, useState } from "react";
+import { PROFILE, SOCIALS } from "../data/content";
+import { Reveal, RevealGroup, RevealItem } from "../motion/Reveal";
+import { ArrowRight, ArrowUpRight, Check, Copy, SOCIAL_ICONS } from "./Icons";
+import SectionHead from "./SectionHead";
 
-const LINKS = [
-  { href: "mailto:yahiawissal76@gmail.com", src: "gmail.png", alt: "email" },
-  { href: "https://leetcode.com/u/sevenjunebaby/", src: "leetcode.png", alt: "leetcode" },
-  { href: "https://github.com/sevenjunebaby", src: "github.png", alt: "github" },
-  { href: "https://www.linkedin.com/in/wissal-yahia-16793a19b/", src: "linkedin.png", alt: "linkedin" },
-  { href: "https://www.youtube.com/@sevenjunebaby", src: "youtube.png", alt: "youtube" },
-];
+const CopyEmail = () => {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-const iconVariants = {
-  hidden: { opacity: 0, y: 22, scale: 0.85 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: EASE_OUT } },
-};
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
 
-const Contact = () => {
   return (
-    <section id="contact">
-      <MaskText as="h3" text="Connect" />
-      <motion.div className="links" variants={stagger(STAGGER.tight, 0.1)} {...inView}>
-        {LINKS.map((link) => (
-          <motion.div className="cnt" key={link.alt} variants={iconVariants}>
-            <Magnetic as="a" href={link.href} strength={0.4} lift={4} whileTap={{ scale: 0.92 }}>
-              <img src={link.src} alt={link.alt} className="cnt-img" />
-            </Magnetic>
-          </motion.div>
-        ))}
-      </motion.div>
-      <motion.h6 variants={fadeUp} {...inView}>
-        {"  "}Owner of AI Agent <a href="https://sevenjune.vercel.app/"> @SEVENJUNE </a>
-      </motion.h6>
-    </section>
+    <button type="button" className="btn btn--ghost copy-btn" onClick={copy} data-copied={copied || undefined}>
+      {copied ? <Check /> : <Copy />}
+      <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+    </button>
   );
 };
+
+const Contact = () => (
+  <section id="contact" className="section contact" aria-labelledby="contact-title">
+    <div className="contact__glow" aria-hidden="true" />
+    <div className="container">
+      <SectionHead
+        id="contact"
+        index="06"
+        title="Connect"
+        lead="Open to opportunities, collaborations and conversations about software, AI and data."
+      />
+
+      <Reveal className="contact__mail">
+        <a className="contact__email" href={`mailto:${PROFILE.email}`}>
+          {PROFILE.email}
+        </a>
+        <div className="contact__actions">
+          <a className="btn btn--primary" href={`mailto:${PROFILE.email}`}>
+            Send an email
+            <ArrowRight className="icon-arrow" />
+          </a>
+          <CopyEmail />
+        </div>
+      </Reveal>
+
+      <RevealGroup as="ul" className="socials" role="list" gap={0.06}>
+        {SOCIALS.map((social) => {
+          const Icon = SOCIAL_ICONS[social.id];
+          return (
+            <RevealItem as="li" key={social.id}>
+              <a className="social" href={social.href} target="_blank" rel="noopener noreferrer">
+                <span className="social__icon">
+                  <Icon />
+                </span>
+                <span className="social__text">
+                  <span className="social__label">{social.label}</span>
+                  <span className="social__handle">{social.handle}</span>
+                </span>
+                <ArrowUpRight className="social__arrow" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </RevealItem>
+          );
+        })}
+      </RevealGroup>
+    </div>
+  </section>
+);
 
 export default Contact;

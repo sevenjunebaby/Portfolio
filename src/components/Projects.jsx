@@ -1,49 +1,61 @@
 import React from "react";
-import { motion } from "framer-motion";
-import MaskText from "../motion/MaskText";
-import TiltCard from "../motion/TiltCard";
-import { DURATION, EASE_OUT, STAGGER, inView, stagger } from "../motion/tokens";
+import { PROJECTS, SOCIALS } from "../data/content";
+import { Reveal, RevealGroup, RevealItem } from "../motion/Reveal";
+import { ArrowUpRight } from "./Icons";
+import ProjectGlyph from "./ProjectGlyph";
+import SectionHead from "./SectionHead";
 
-const ROWS = [
-  [
-    { href: "https://github.com/sevenjunebaby/AI-7j", src: "https://specials-images.forbesimg.com/imageserve/65c08bba43faeeedd41c7a2f/960x0.jpg", alt: "frontend" },
-    { href: "https://github.com/sevenjunebaby/RAG", src: "https://technation.news/wp-content/uploads/2025/07/From-LLMs-to-RAG.png", alt: "rag" },
-    { href: "https://github.com/sevenjunebaby/Xpro", src: "https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/22606/images/1446e76-f181-6047-4e73-8d8ba3c6a50e_object_detection_1.webp", alt: "rag" },
-  ],
-  [
-    { href: "https://github.com/sevenjunebaby/Machine_Learning", src: "https://www.repsol.com/content/dam/repsol-corporate/es/energia-e-innovacion/robot-machine-learning.jpg.transform/rp-rendition-sm/image.jpg", alt: "link" },
-    { href: "https://github.com/sevenjunebaby/Clustering", src: "https://online.keele.ac.uk/media/mageplaza/blog/post/d/a/data-clustering.jpg", alt: "link" },
-    { href: "https://github.com/sevenjunebaby/Classification", src: "https://www.lepide.com/blog/wp-content/uploads/2020/03/role-of-data-classification.png", alt: "link" },
-  ],
-];
+const github = SOCIALS.find((s) => s.id === "github");
 
-const panelVariants = {
-  hidden: { opacity: 0, y: 48 },
-  visible: { opacity: 1, y: 0, transition: { duration: DURATION.base + 0.2, ease: EASE_OUT } },
-};
+const Projects = () => (
+  <section id="projects" className="section" aria-labelledby="projects-title">
+    <div className="container">
+      <SectionHead
+        id="projects"
+        index="04"
+        title="Self-driven modeling"
+        lead="Projects in machine learning, deep learning, LLMs and data, each with its source code on GitHub."
+      />
 
-const ProjectRow = ({ projects }) => (
-  <motion.div className="a3" variants={stagger(STAGGER.base, 0.1)} {...inView}>
-    {projects.map((project) => (
-      <TiltCard key={project.href} href={project.href} src={project.src} alt={project.alt} max={7} />
-    ))}
-  </motion.div>
+      <RevealGroup as="ul" className="projects" role="list">
+        {PROJECTS.map((project) => (
+          <RevealItem as="li" className="project-wrap" key={project.href}>
+            <a className="project" href={project.href} target="_blank" rel="noopener noreferrer">
+              <div className="project__art">
+                <ProjectGlyph type={project.glyph} />
+              </div>
+              <div className="project__body">
+                <h3 className="project__title">{project.title}</h3>
+                <p className="project__summary">{project.summary}</p>
+                <ul className="tags" aria-label="Topics">
+                  {project.tags.map((tag) => (
+                    <li className="tag" key={tag}>
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span className="project__cta">
+                View repository
+                <ArrowUpRight />
+                <span className="sr-only">(opens in a new tab)</span>
+              </span>
+            </a>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+
+      <Reveal className="idea">
+        <p className="idea__title">More on GitHub</p>
+        <p className="idea__text">Every repository, notebook and experiment is public.</p>
+        <a className="btn btn--ghost btn--sm" href={github.href} target="_blank" rel="noopener noreferrer">
+          {github.handle}
+          <ArrowUpRight />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </Reveal>
+    </div>
+  </section>
 );
-
-const Projects = () => {
-  return (
-    <section id="projects">
-      <motion.div className="project" variants={panelVariants} {...inView}>
-        <MaskText as="h3" text="SELF-DRIVEN MODELING" delay={0.2} />
-        <br />
-        <ProjectRow projects={ROWS[0]} />
-        <div>
-          <br />
-          <ProjectRow projects={ROWS[1]} />
-        </div>
-      </motion.div>
-    </section>
-  );
-};
 
 export default Projects;

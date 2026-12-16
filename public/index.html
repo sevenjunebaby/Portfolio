@@ -1,12 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wissal's Portfolio</title>
-  <link rel="icon" type="image/png" href="%PUBLIC_URL%/me.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wissal Yahia — Software Engineer · AI &amp; Data</title>
+  <meta name="description" content="Portfolio of Wissal Yahia, Software Engineering and Information Systems graduate working on full-stack web development, Artificial Intelligence, Machine Learning and Data Science." />
+  <meta name="author" content="Wissal Yahia" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0b0c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbf8f9" media="(prefers-color-scheme: light)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wissal Yahia — Software Engineer · AI &amp; Data" />
+  <meta property="og:description" content="Full-stack development, Machine Learning, RAG, LLM, NLP, Computer Vision and Data Science projects." />
+  <meta property="og:image" content="%PUBLIC_URL%/img/portrait-800.webp" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <link rel="preload" href="%PUBLIC_URL%/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%PUBLIC_URL%/img/portrait-800.webp" as="image" type="image/webp" imagesrcset="%PUBLIC_URL%/img/portrait-480.webp 480w, %PUBLIC_URL%/img/portrait-800.webp 800w" imagesizes="(max-width: 860px) 80vw, 460px" />
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      src: url("%PUBLIC_URL%/fonts/archivo-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      src: url("%PUBLIC_URL%/fonts/archivo-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    html[data-theme="dark"] { background: #0d0b0c; color-scheme: dark; }
+    html[data-theme="light"] { background: #fbf8f9; color-scheme: light; }
+  </style>
+  <script>
+    /* Set the theme before first paint: saved choice, else the system preference. */
+    (function () {
+      var root = document.documentElement;
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+      } catch (e) {}
+      root.setAttribute("data-theme", theme);
+      root.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
+  <noscript>This portfolio needs JavaScript enabled to display.</noscript>
   <div id="root"></div>
 </body>
 </html>
